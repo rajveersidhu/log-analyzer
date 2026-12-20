@@ -1,8 +1,10 @@
-Sep 18 09:14:02 gateway sshd[3185]: Failed password for invalid user admin from 203.0.113.42 port 51910 ssh2
-Sep 18 09:14:12 gateway sshd[3192]: Failed password for invalid user oracle from 203.0.113.42 port 51915 ssh2
-Sep 18 09:14:31 gateway sshd[3199]: Accepted publickey for deployment from 192.0.2.31 port 60218 ssh2
-Sep 18 09:14:51 gateway sshd[3221]: Failed password for deploy-user from 198.51.100.18 port 60102 ssh2
-Sep 18 09:15:04 gateway sshd[3231]: Failed password for root from 203.0.113.42 port 51933 ssh2
-Sep 18 09:15:14 gateway sshd[3251]: Failed password for ci-runner from 2001:db8::25 port 50731 ssh2
-Sep 18 09:15:51 gateway sshd[3264]: Failed password for root from 203.0.113.42 port 51946 ssh2
-Sep 18 09:16:01 gateway sshd[3281]: Failed password for ci-runner from 2001:db8::25 port 50744 ssh2
+2026-12-19T08:22:04Z gateway sshd[9001]: Accepted publickey for release-bot from 192.0.2.31 port 51031 ssh2
+2026-12-19T08:22:09Z gateway sshd[9002]: Failed password for invalid user admin from 203.0.113.42 port 51910 ssh2
+2026-12-19T08:22:14Z gateway sshd[9003]: Failed password for invalid user oracle from 203.0.113.42 port 51911 ssh2
+2026-12-19T08:22:22Z gateway sshd[9004]: Failed password for root from 203.0.113.42 port 51912 ssh2
+2026-12-19T08:22:43Z gateway sshd[9005]: Failed publickey for root from 203.0.113.42 port 51913 ssh2
+2026-12-19T08:23:01Z gateway sshd[9006]: Failed password for invalid user admin from 203.0.113.42 port 51914 ssh2
+2026-12-19T08:23:14Z gateway sshd-session[9007]: Failed password for ci-runner from 2001:db8::25 port 50731 ssh2
+2026-12-19T08:24:04Z gateway sshd-session[9008]: Accepted publickey for ci-runner from 2001:db8::25 port 50744 ssh2
+2026-12-19T08:24:51Z gateway sshd[9009]: Failed password for deploy-user from 198.51.100.18 port 60102 ssh2
+2026-12-19T08:25:00Z gateway systemd[1]: Started scheduled task

@@ -1,21 +1,33 @@
 # SSH Log Analyzer
 
-[Open the standalone Log Analyzer](https://rajveersidhu.github.io/log-analyzer/).
+[Open the SSH Log Analyzer](https://rajveersidhu.github.io/log-analyzer/) to review successful and failed OpenSSH sign-ins by source IP.
 
-Review failed OpenSSH password logins grouped by source IP. Load the sample, paste a log, or open a UTF-8 text file. Adjust the flag threshold, inspect the original matching lines, and export the findings to CSV. The browser analyzes input locally. The tool flags repeated failures for review and never blocks a source.
+1. Open a UTF-8 log up to 10 MiB, paste log lines, or load the included sample.
+2. Search by IP or account and filter by authentication method. A source is flagged when the matching entries contain at least five failures by default. The flag threshold is adjustable.
+3. Select a source to see its accounts and the last 24 matching entries in file order. Export a CSV summary of all sources matching the current filters.
 
-## Run independently
+The browser processes log contents in a local worker. Opening a file or pasting text sends no log contents to a server. The analyzer recognizes standard `Accepted` and `Failed` authentication lines from `sshd` and `sshd-session`, including IPv4 and IPv6 addresses. It counts other lines as unrecognized.
 
-Serve the web app with `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` and open `http://127.0.0.1:8000/`. There is no build or backend.
+## Run the web app locally
 
-The standard-library CLI works with Python 3.9 or later.
+From the repository root, run the following command and open [localhost port 8000](http://127.0.0.1:8000/).
 
 ```sh
-python3 parser.py
-python3 parser.py path/to/auth.log --threshold 5
-python3 parser.py path/to/auth.log --csv > findings.csv
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-The CLI uses the included sample when no file is provided. Set `SSH_LOG_FILE` to choose a default. It supports IPv4 and IPv6 and recognizes the OpenSSH `sshd` and `sshd-session` password-failure formats.
+The web app uses browser modules and a worker. It has no package installation or build step.
 
-The optional local Flask viewer reads the same log. Install the dependencies from `requirements.txt` to use it, then run `python3 app.py`.
+## Run the command-line analyzer
+
+Use Node.js 20 or newer. The browser and CLI share the same analyzer, and the CLI uses the included sample when you omit the file.
+
+```sh
+node cli.mjs
+node cli.mjs /path/to/auth.log --method password --threshold 5
+node cli.mjs /path/to/auth.log --query ci-runner --format json
+node cli.mjs /path/to/auth.log --format csv > findings.csv
+node --test analysis.test.mjs
+```
+
+Earlier Python and Flask entry points remain in the repository for existing users.
