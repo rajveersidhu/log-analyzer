@@ -6,7 +6,8 @@
     <title>Suspicious Logins</title>
 </head>
 <body>
-    <h2>Suspicious Logins</h2>
+    <h1>Failed SSH logins</h1>
+    {% if error %}<p role="alert">{{ error }}</p>{% endif %}
     <table border="1">
         <tr>
             <th>Username</th>
