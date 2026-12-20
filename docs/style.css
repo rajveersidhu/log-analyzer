@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("./fonts/dm-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   --bg: #081417;
@@ -11,8 +19,8 @@
   --smoked: linear-gradient(145deg, #1e343ddd, #13272fe8 74%, #18323adc);
   --control: linear-gradient(180deg, #3a5960, #25424b);
   --depth: inset 0 1px 0 #e5f9fc19, 0 12px 30px #00000026;
-  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font: 16px/1.55 system-ui, sans-serif;
+  --font: "DM Sans", system-ui, sans-serif;
+  font: 16px/1.55 var(--font);
 }
 
 * { box-sizing: border-box; }
@@ -211,7 +219,7 @@ summary {
 }
 
 input::placeholder { color: #9bb6bd; }
-.paste textarea { resize: vertical; font-family: var(--mono); }
+.paste textarea { resize: vertical; font-family: var(--font); }
 
 .notice {
   margin: 10px 2px 16px;
@@ -251,7 +259,8 @@ input::placeholder { color: #9bb6bd; }
 .metric strong {
   display: block;
   color: var(--accent);
-  font: 700 clamp(1.35rem, 4vw, 2rem)/1.15 var(--mono);
+  font: 700 clamp(1.35rem, 4vw, 2rem)/1.15 var(--font);
+  font-variant-numeric: tabular-nums;
 }
 
 .metric span { color: var(--muted); font-size: .83rem; }
@@ -306,7 +315,7 @@ th, td {
 }
 
 th { color: var(--muted); font-size: .8rem; font-weight: 600; }
-td { font: .83rem/1.5 var(--mono); }
+td { font-size: .83rem; font-variant-numeric: tabular-nums; }
 
 td button {
   min-height: 36px;
@@ -350,7 +359,7 @@ td:first-child button:focus-visible { outline-offset: 2px; }
   border-radius: 8px;
   background: #101f27;
   overflow-wrap: anywhere;
-  font: .77rem/1.5 var(--mono);
+  font: .77rem/1.5 var(--font);
 }
 
 #entries strong { color: var(--accent); }
